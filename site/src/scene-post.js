@@ -3,7 +3,7 @@ let cur=null,curI=-1,from=null;
 const holder=new THREE.Group();S.add(holder);
 const hotEl=document.getElementById('hots');
 function dispose(o){o.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
-function make(i){hotspots.length=0;const b=M[i].b;const G=b.t==='van'?buildVan(b):buildTruck(b);
+function make(i){hotspots.length=0;const b=M[i].b;const G=b.t==='van2'?buildVan2(b):b.t==='cab2'?buildTruck2(b):b.t==='van'?buildVan(b):buildTruck(b);
  const bb=new THREE.Box3().setFromObject(G);const c=bb.getCenter(new THREE.Vector3());G.position.set(-c.x,0,-c.z);
  hotspots.forEach(h=>{h[1].x-=c.x;h[1].z-=c.z});
  const wheels=[],lamps=[];G.traverse(o=>{if(o.userData.wheel)wheels.push(o);if(o.userData.lamp)lamps.push(o)});
@@ -85,6 +85,6 @@ function loop(){requestAnimationFrame(loop);frame++;
  ctl.update(dt);
  if(cur){const r=cv.getBoundingClientRect(),W=r.width,H=r.height;const kids=hotEl.children;const parked=cur.userData.mode==='park';cur.userData.hs.forEach((h,k)=>{const el=kids[k];if(!el)return;v3.copy(h[1]);const facing=h[1].z>0?cam.position.z>0:true;v3.project(cam);el.style.left=(r.left+(v3.x*.5+.5)*W)+'px';el.style.top=(r.top+(-v3.y*.5+.5)*H)+'px';el.style.opacity=(parked&&facing&&v3.z<1)?1:0})}
  R.render(S,cam)}
-window.SD3={set,color,night,zoom,reset,vis:v=>{visible=v;hotEl.style.display=v?'':'none'},dbg:()=>({cam:cam.position.toArray(),tgt:ctl.target.toArray(),len:cur?.userData.len,h:cur?.userData.h,mode:cur?.userData.mode,x:cur?.position.x,thumbs:thumbQ.length})};
+window.SD3={_cam:cam,_ctl:ctl,set,color,night,zoom,reset,vis:v=>{visible=v;hotEl.style.display=v?'':'none'},dbg:()=>({cam:cam.position.toArray(),tgt:ctl.target.toArray(),len:cur?.userData.len,h:cur?.userData.h,mode:cur?.userData.mode,x:cur?.position.x,thumbs:thumbQ.length})};
 resize();set(1);loop();
 }

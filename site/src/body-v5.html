@@ -1,0 +1,178 @@
+
+<div class="sbar" id="sbar" aria-hidden="true"></div>
+<div class="cglow" id="cglow" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="شيفت اند دريفت"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/logo-gold.webp" alt="" width="40" height="40"><span>شيفت اند دريفت<small>موزّع دونج فينج · الزقازيق</small></span></a>
+  <nav class="nav" aria-label="أقسام الموقع"><a href="#hero">الموديلات 3D</a><a href="#lineup">التشكيلة</a><a href="#film">المعرض</a><a href="#power">الموتور</a><a href="#journey">إزاي تشتري</a><a href="#visit">زورنا</a></nav>
+  <div class="acts">
+    <button class="pill si" id="siBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="siTxt">دخول الفريق</span></button>
+    <a class="pill wa js-wa mag" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg><span>واتساب</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="الموديلات بالـ3D">
+  <div class="ghost en" id="ghost" aria-hidden="true">CAPTAIN</div>
+  <canvas id="gl" aria-label="عربية دونج فينج ثلاثية الأبعاد، اسحب بصباعك عشان تلفّها، وصباعين عشان تقرّب"></canvas>
+  <div class="hcopy">
+    <p class="k">دونج فينج · عربيات تجارية · الزقازيق</p>
+    <h1>لفّ العربية بصباعك، واختار شغلك <span class="en kin" id="hName">CAPTAIN T</span></h1>
+  </div>
+  <div id="hots" aria-hidden="true"></div>
+  <p class="drag" id="drag"><span class="hand" aria-hidden="true"></span>اسحب عشان تلفّ العربية ٣٦٠° · صباعين للتقريب</p>
+  <aside class="spec" id="spec" aria-live="polite">
+    <div class="tag" id="sTag"></div>
+    <h2 id="sName" class="kin"></h2>
+    <p class="use" id="sUse"></p>
+    <div class="price"><span id="sPrice">0</span> <small>جنيه · السعر الرسمي</small></div>
+    <dl id="sDl"></dl>
+    <div class="row"><a class="pill wa" id="sAsk" href="#" target="_blank" rel="noopener">اسأل عن العربية</a><button class="pill" id="sPics" type="button">الصور الحقيقية</button></div>
+  </aside>
+  <div class="picker">
+    <div class="tools">
+      
+      <div class="ctrls" role="group" aria-label="التحكم في العرض">
+        <button class="ic" id="night" type="button" aria-pressed="false" title="نور الكشافات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="sr">نور الكشافات</span></button>
+        <button class="ic" id="zIn" type="button" title="قرّب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M21 21l-5-5"/></svg><span class="sr">قرّب</span></button>
+        <button class="ic" id="zOut" type="button" title="بعّد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M21 21l-5-5"/></svg><span class="sr">بعّد</span></button>
+        <button class="ic" id="zRe" type="button" title="رجّع الزاوية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="sr">رجّع الزاوية</span></button>
+      </div>
+    </div>
+    <div class="rail" id="rail" role="group" aria-label="الموديل"></div>
+  </div>
+  <p class="badge3d">المقاسات من كتالوج دونج فينج الرسمي · الواجهة من صورة العربية الحقيقية</p>
+</section>
+
+<section class="mqs" aria-hidden="true">
+  <div class="mq"><div class="row en">CAPTAIN W <i>✦</i> CAPTAIN T <i>✦</i> CAPTAIN T DC <i>✦</i> CAPTAIN E <i>✦</i> CAPTAIN C 10 <i>✦</i> CAPTAIN C 13 <i>✦</i> </div></div>
+  <div class="mq out"><div class="row en">CAPTAIN V <i>✦</i> EV V7 <i>✦</i> MICROBUS 15 <i>✦</i> MICROBUS 19 <i>✦</i> DONGFENG <i>✦</i> SHIFT &amp; DRIFT <i>✦</i> </div></div>
+</section>
+
+<section class="band stats" id="stats" aria-label="أرقام">
+  <div class="wrap sgrid">
+    <div class="rv"><b class="cnt en" data-v="10">0</b><span>موديل في التشكيلة</span></div>
+    <div class="rv" style="--d:90ms"><b class="cnt en" data-v="3">0<em>سنين</em></b><span>ضمان الوكيل أو ١٠٠ ألف كم</span></div>
+    <div class="rv" style="--d:180ms"><b class="cnt en" data-v="1500">0<em>م²</em></b><span>معرض على طريق منيا القمح</span></div>
+    <div class="rv" style="--d:270ms"><b class="cnt en" data-v="7">0<em>سنين</em></b><span>تقسيط لحد ٧ سنين من البنك</span></div>
+  </div>
+</section>
+
+<section class="band" id="lineup">
+  <div class="wrap">
+    <p class="k rv">التشكيلة كاملة</p>
+    <h2 class="h rv">من ١.٧ طن لحد ٩ طن، ومن الفان للميكروباص</h2>
+    <p class="lead rv">صور حقيقية من المعرض، والموديلات اللي لسه بنصوّرها معروضة بالـ3D. دوس «شوفها 3D» وهتلفّها فوق.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="film" id="film" aria-label="جولة في المعرض">
+  <div class="stage">
+    <canvas id="fc" aria-hidden="true"></canvas>
+    <div class="vig"></div>
+    <div class="lines">
+      <div class="line" data-a="0" data-b=".3"><h2>على طريق <span class="gold">منيا القمح</span></h2><p>معرض شيفت اند دريفت، ناحية الزنكلون في الزقازيق</p></div>
+      <div class="line" data-a=".32" data-b=".64"><h2>العربيات واقفة،<br>جاهزة للمعاينة</h2><p>نقل خفيف وتقيل، فان وميكروباص، كلهم في مكان واحد</p></div>
+      <div class="line" data-a=".66" data-b="1.01"><h2>اتفضل، <span class="gold">ادخل</span></h2><p>فريق المبيعات مستنيك جوّه</p></div>
+    </div>
+    <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="prog"><b id="fp"></b></div>
+  </div>
+</section>
+
+<section class="band" id="power" style="background:linear-gradient(180deg,var(--bg),#081033 50%,var(--bg))">
+  <div class="wrap engine">
+    <div class="eimg rv"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/car-c3.webp" alt="موتور كمينز في كابتن C" loading="lazy">
+      <div class="gauge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#2f55ff"/><stop offset=".7" stop-color="#f6b81a"/><stop offset="1" stop-color="#e0283c"/></linearGradient></defs><path d="M36 150A80 80 0 1 1 164 150" fill="none" stroke="#ffffff1c" stroke-width="10" stroke-linecap="round"/><path d="M36 150A80 80 0 1 1 164 150" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" class="garc"/><g id="gneedle" style="transform-origin:100px 100px;transform:rotate(-120deg)"><path d="M100 100L97 40h6z" fill="#fff"/></g><circle cx="100" cy="100" r="9" fill="#05070f" stroke="#f6b81a" stroke-width="3"/></svg><b class="en"><span id="gval">0</span><small>HP</small></b></div>
+    </div>
+    <div class="rv">
+      <p class="k">كابتن C 13000</p>
+      <h2 class="h">موتور كمينز، معمول للحمل التقيل</h2>
+      <p class="lead">أكبر عربية في التشكيلة، للنقل التقيل والمسافات الطويلة.</p>
+      <div class="big">
+        <div><b class="cnt" data-v="9130">0</b><span>كجم حمولة صافية</span></div>
+        <div><b class="cnt" data-v="502">0<em>Nm</em></b><span>عزم الموتور</span></div>
+        <div><b class="cnt" data-v="140">0<em>HP</em></b><span>حصان</span></div>
+        <div><b class="cnt" data-v="205">0<em>L</em></b><span>تانك السولار</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap">
+    <p class="k rv">إزاي تشتري</p>
+    <h2 class="h rv">من أول رسالة لحد ما تستلم مفتاحك</h2>
+    <div class="jwrap">
+      <svg class="jline" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path id="jpath" d="M990 60 C 850 0, 760 120, 620 60 S 380 0, 300 60 S 110 120, 10 60" fill="none" stroke="url(#jg)" stroke-width="4" stroke-linecap="round"/><defs><linearGradient id="jg" x1="1" x2="0"><stop offset="0" stop-color="#f6b81a"/><stop offset="1" stop-color="#e0283c"/></linearGradient></defs></svg>
+      <ol class="steps">
+        <li class="step"><i class="en">01</i><b>اختار عربيتك</b><p>لفّها بالـ3D وشوف السعر الرسمي والمواصفات.</p></li>
+        <li class="step"><i class="en">02</i><b>كلّمنا على الواتساب</b><p>مندوب المبيعات بيرد عليك في دقايق ويرشّحلك الأنسب لشغلك.</p></li>
+        <li class="step"><i class="en">03</i><b>عاين في المعرض</b><p>تعالى الزقازيق، شوف العربية بعينك وجرّبها.</p></li>
+        <li class="step"><i class="en">04</i><b>كاش أو تقسيط، واستلم</b><p>بنجهّز معاك ورق التمويل مع البنك لحد ما تستلم بضمان الوكيل.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="showroom" aria-label="المعرض">
+  <div class="pin">
+    <div class="track" id="track">
+      <figure class="shot intro"><p class="k">المعرض</p><h2 class="h">١٥٠٠ متر على الطريق</h2><p class="lead">بوابة على طريق منيا القمح، ومكاتب مجهّزة لاستقبالك.</p></figure>
+      <figure class="shot"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/sr-yard.webp" alt="المعرض من الطريق" loading="lazy"><figcaption>البوابة على الطريق</figcaption></figure>
+      <figure class="shot"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/sr-lineup.webp" alt="صف عربيات كابتن قدام المبنى" loading="lazy"><figcaption>العربيات في الساحة</figcaption></figure>
+      <figure class="shot"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/sr-sign.webp" alt="لافتة دونج فينج وشيفت اند دريفت" loading="lazy"><figcaption>المبنى</figcaption></figure>
+      <figure class="shot"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/sr-entry.webp" alt="مدخل المعرض" loading="lazy"><figcaption>المدخل</figcaption></figure>
+      <figure class="shot"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/sr-office.webp" alt="مكتب الاستقبال" loading="lazy"><figcaption>مكاتب الاستقبال</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <p class="k rv">ليه تشتري من عندنا</p>
+    <h2 class="h rv">سعر واضح، وضمان، ورد سريع</h2>
+    <div class="why">
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>ضمان الوكيل</b><p>٣ سنين أو ١٠٠ ألف كيلو، اللي ييجي الأول.</p></div>
+      <div class="rv" style="--d:90ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>السعر الرسمي</b><p>نفس سعر القايمة الرسمية، مكتوب قدامك على كل موديل.</p></div>
+      <div class="rv" style="--d:180ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>تقسيط من البنوك</b><p>بنجهّز معاك ورق التمويل مع البنوك المتعاقدة لحد ما تستلم.</p></div>
+      <div class="rv" style="--d:270ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7L21 3v6h-6"/></svg><b>رد في دقايق</b><p>ابعت على الواتساب، ومندوب المبيعات يرد عليك على طول.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap visit">
+    <div class="vcard rv"><img src="https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/sr-road.webp" alt="المعرض من طريق منيا القمح" loading="lazy">
+      <div class="in"><dl><div><dt>العنوان</dt><dd>الزقازيق، طريق منيا القمح، ناحية الزنكلون</dd></div><div><dt>مواعيد المعرض</dt><dd>كل يوم من 9 الصبح لحد 12 بالليل</dd></div><div><dt>تليفون وواتساب</dt><dd dir="ltr" style="text-align:right">010 6070 0077</dd></div></dl>
+      <div class="row"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B4%D9%8A%D9%81%D8%AA+%D8%A7%D9%86%D8%AF+%D8%AF%D8%B1%D9%8A%D9%81%D8%AA+%D8%A7%D9%84%D8%B2%D9%86%D9%83%D9%84%D9%88%D9%86+%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82" target="_blank" rel="noopener">افتح الخريطة</a><a class="pill" href="tel:+201060700077">اتصل</a></div></div></div>
+    <div class="cta rv"><p class="k" style="color:var(--gold)">زورنا</p><h2 class="h">تعالى عاين العربية بنفسك</h2><p>قولّنا على الواتساب إنت جاي إمتى وعايز تشوف أنهي موديل، والمندوب يجهّزهالك.</p><div><a class="pill wa js-wa mag" href="#">احجز معاينة على الواتساب</a></div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>شيفت أند دريفت للتوزيع · موزّع معتمد لعربيات دونج فينج التجارية</span><span>© ٢٠٢٦</span></div></footer>
+
+<a class="fab js-wa" href="#" aria-label="كلّمنا على الواتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+
+<dialog id="si" aria-labelledby="siH">
+  <form class="mbox" id="siF" method="dialog" style="position:relative">
+    <button class="x" type="button" id="siX" aria-label="قفل">×</button>
+    <p class="k" style="margin:0">لفريق شيفت اند دريفت</p>
+    <h3 id="siH">دخول السيستم</h3>
+    <p>ادخل بنفس حساب السيستم، وهتفتح المكتب والموظفين على طول.</p>
+    <div class="fld"><label for="em">الإيميل</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="fld"><label for="pw">الباسورد</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="siE" role="alert"></p>
+    <div class="mrow"><button class="pill gold" type="submit" id="siGo">ادخل</button></div>
+    <p class="alt"><a href="https://shift-drift-management-system.vercel.app/" target="_blank" rel="noopener">سيستم الإدارة (الحسابات والمخزن) ↗</a></p>
+  </form>
+</dialog>
+
+<dialog id="lb" aria-labelledby="lbH">
+  <div class="mbox"><button class="x" type="button" id="lbX" aria-label="قفل">×</button>
+    <h3 id="lbH" style="margin:4px 8px 12px" class="en"></h3>
+    <div class="lbrail" id="lbR" tabindex="0"></div>
+    <div class="lbnav"><button class="pill" id="lbP" type="button">السابقة</button><span id="lbC"></span><button class="pill" id="lbN" type="button">التالية</button></div>
+  </div>
+</dialog>
