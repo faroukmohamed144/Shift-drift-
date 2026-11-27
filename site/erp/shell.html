@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شيفت اند دريفت — السيستم</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>html,body{margin:0;height:100%;background:#231F20;color:#f2f2f2;font-family:Tahoma,sans-serif}#m{display:grid;place-items:center;height:100%;font-size:15px}</style>
+</head>
+<body>
+<div id="m">جاري تحميل السيستم…</div>
+<script>
+/* The ERP itself lives in Supabase storage (sd-pub/erp-vN.html); public.site_cfg k='erp' picks the
+   version, so a fix ships without a new Vercel deploy. legacy.html is the last version served from
+   here, used if storage can't be reached. */
+(async () => {
+  const SB = 'https://ebjsezbhnkbvczkdahio.supabase.co', PK = 'sb_publishable_805sIr9ic-qf0VIiJ9YY3A_3yvnqU7s';
+  let v = '', html = '';
+  try {
+    const r = await fetch(SB + '/rest/v1/site_cfg?k=eq.erp&select=v', { headers: { apikey: PK }, cache: 'no-store' });
+    const j = await r.json(); if (j[0] && /^v\d+$/.test(j[0].v)) v = j[0].v;
+  } catch (e) {}
+  if (v) try { const r = await fetch(SB + '/storage/v1/object/public/sd-pub/erp-' + v + '.html'); if (r.ok) html = await r.text(); } catch (e) {}
+  if (!html || html.length < 100000 || html.indexOf('</html>') < 0) try { html = await (await fetch('legacy.html')).text(); } catch (e) {}
+  if (!html) { document.getElementById('m').textContent = 'السيستم مش بيحمّل دلوقتي. جرّب تاني بعد شوية.'; return; }
+  document.open(); document.write(html); document.close();
+})();
+</script>
+</body>
+</html>
