@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شيفت اند دريفت | دونج فينج الزقازيق</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#05070f;color:#f2f4ff}#loader{position:fixed;inset:0;z-index:100;background:#05070f;display:grid;place-items:center;transition:opacity .8s,visibility .8s}#loader.done{opacity:0;visibility:hidden}.mono{width:96px;height:96px}.mono circle{fill:none;stroke:#f6b81a;stroke-width:3;stroke-dasharray:290;stroke-dashoffset:290;animation:draw 1.4s ease forwards}.mono text{fill:#f6b81a;font:900 30px sans-serif;opacity:0;animation:fade .6s .8s forwards}.lbar{width:160px;height:2px;background:#ffffff1a;margin:22px auto 0;overflow:hidden;border-radius:2px}.lbar b{display:block;height:100%;width:10%;background:#f6b81a;transition:width .3s}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><div><svg class="mono" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><text x="50" y="61" text-anchor="middle">S&amp;D</text></svg><div class="lbar"><b id="lb1"></b></div></div></div>
+<div id="root"></div>
+<script>
+(async()=>{const SB='https://ebjsezbhnkbvczkdahio.supabase.co',B=SB+'/storage/v1/object/public/sd-pub/';let v='v6';
+const fail=e=>{console.error('sd boot',e);document.getElementById('loader').classList.add('done');document.getElementById('root').innerHTML='<p style="padding:40px;font-family:sans-serif">حصلت مشكلة في التحميل، جرّب تاني. واتساب: 01060700077</p>'};
+try{const r=await fetch(SB+'/rest/v1/site_cfg?k=eq.ver&select=v',{headers:{apikey:'sb_publishable_805sIr9ic-qf0VIiJ9YY3A_3yvnqU7s'},cache:'no-store'});const j=await r.json();if(j[0]&&/^v\d+$/.test(j[0].v))v=j[0].v}catch(e){}
+try{const [css,js]=await Promise.all([fetch(B+'app-'+v+'.css').then(r=>{if(!r.ok)throw r.status;return r.text()}),fetch(B+'app-'+v+'.js').then(r=>{if(!r.ok)throw r.status;return r.text()})]);
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+await import(URL.createObjectURL(new Blob([js],{type:'text/javascript'})))}catch(e){fail(e)}})();
+</script>
+</body>
+</html>
