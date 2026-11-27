@@ -106,3 +106,5 @@ body.ready .fab{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.kin .ch,.spec.swap,.spec.swap dl div,.ghost,.card .cimg img,.drag .hand,.fab:before{animation:none}.card.rv{opacity:1;translate:none}.step{opacity:1;transform:none}}
 
 .kin{white-space:nowrap}.hcopy h1 .en.kin{font-size:clamp(40px,5vw,72px)}
+
+.gload{position:absolute;inset-inline:0;top:46%;text-align:center;font-weight:700;color:var(--gold);pointer-events:none;z-index:3;animation:gl 1.2s ease-in-out infinite alternate}@keyframes gl{from{opacity:.4}to{opacity:1}}

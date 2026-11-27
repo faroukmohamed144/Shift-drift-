@@ -22,7 +22,7 @@ window.SD={
  ]
 };
 
-const html=await fetch(BASE+'body-v6.html').then(r=>{if(!r.ok)throw new Error('body '+r.status);return r.text()});
+const html=await fetch(BASE+'body-v8.html').then(r=>{if(!r.ok)throw new Error('body '+r.status);return r.text()});
 document.getElementById('root').innerHTML=html;
 {
 const {pub,wa,M}=SD;

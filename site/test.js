@@ -3,9 +3,9 @@ const W=__dirname, three=path.join(W,'node_modules/three');
 async function setup(ctx){
  await ctx.route('**/*',async r=>{const u=r.request().url();
   if(u.startsWith('https://site.test/'))return r.fulfill({body:fs.readFileSync(W+'/shell.html'),contentType:'text/html'});
-  if(u.includes('/rest/v1/site_cfg'))return r.fulfill({body:'[{"v":"v9"}]',contentType:'application/json'});
-  const m=u.match(/sd-pub\/(.+)$/);if(m&&m[1].startsWith('models/'))return r.fulfill({body:fs.readFileSync('/tmp/claude-0/-home-user-Shift-drift-/2cb06408-63b9-5f65-9ba8-31bf21602d1e/scratchpad/m3d/glbz/'+m[1].replace('models/','').replace(/\?.*$/,'')),contentType:'model/gltf-binary'});if(m&&m[1].startsWith('tex-'))return r.fulfill({body:fs.readFileSync('/tmp/claude-0/-home-user-Shift-drift-/2cb06408-63b9-5f65-9ba8-31bf21602d1e/scratchpad/m3d/tex/'+m[1].replace('tex-','')),contentType:'image/jpeg'});
-  if(m){const f=m[1];if(/^(app-v9\.(js|css)|body-v6\.html)$/.test(f))return r.fulfill({body:fs.readFileSync(W+'/dist/'+f),contentType:'text/plain'});
+  if(u.includes('/rest/v1/site_cfg'))return r.fulfill({body:'[{"v":"v11"}]',contentType:'application/json'});
+  const m=u.match(/sd-pub\/(.+)$/);if(m&&m[1].startsWith('m3d-'))return r.fulfill({body:fs.readFileSync('/tmp/claude-0/-home-user-Shift-drift-/2cb06408-63b9-5f65-9ba8-31bf21602d1e/scratchpad/m3d/meshy/'+m[1]),contentType:'model/gltf-binary'});if(m&&m[1].startsWith('models/'))return r.fulfill({body:fs.readFileSync('/tmp/claude-0/-home-user-Shift-drift-/2cb06408-63b9-5f65-9ba8-31bf21602d1e/scratchpad/m3d/glbz/'+m[1].replace('models/','').replace(/\?.*$/,'')),contentType:'model/gltf-binary'});if(m&&m[1].startsWith('tex-'))return r.fulfill({body:fs.readFileSync('/tmp/claude-0/-home-user-Shift-drift-/2cb06408-63b9-5f65-9ba8-31bf21602d1e/scratchpad/m3d/tex/'+m[1].replace('tex-','')),contentType:'image/jpeg'});
+  if(m){const f=m[1];if(/^(app-v11\.(js|css)|body-v8\.html)$/.test(f))return r.fulfill({body:fs.readFileSync(W+'/dist/'+f),contentType:'text/plain'});
    if(f.startsWith('film'))return r.fulfill({body:fs.readFileSync(W+'/mock/film.png'),contentType:'image/png'});
    if(f.startsWith('logo'))return r.fulfill({body:fs.readFileSync(W+'/mock/logo.png'),contentType:'image/png'});
    return r.fulfill({body:fs.readFileSync(W+'/mock/car.png'),contentType:'image/png'})}
