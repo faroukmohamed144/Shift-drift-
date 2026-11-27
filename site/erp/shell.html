@@ -13,7 +13,7 @@
 <div id="m">جاري تحميل السيستم…</div>
 <script>
 /* The ERP itself lives in Supabase storage (sd-pub/erp-vN.html); public.site_cfg k='erp' picks the
-   version, so a fix ships without a new Vercel deploy. legacy.html is the last version served from
+   version, so a fix ships without a new Vercel deploy. legacy (legacy.html) is the last version served from
    here, used if storage can't be reached. */
 (async () => {
   const SB = 'https://ebjsezbhnkbvczkdahio.supabase.co', PK = 'sb_publishable_805sIr9ic-qf0VIiJ9YY3A_3yvnqU7s';
@@ -23,7 +23,7 @@
     const j = await r.json(); if (j[0] && /^v\d+$/.test(j[0].v)) v = j[0].v;
   } catch (e) {}
   if (v) try { const r = await fetch(SB + '/storage/v1/object/public/sd-pub/erp-' + v + '.html'); if (r.ok) html = await r.text(); } catch (e) {}
-  if (!html || html.length < 100000 || html.indexOf('</html>') < 0) try { html = await (await fetch('legacy.html')).text(); } catch (e) {}
+  if (!html || html.length < 100000 || html.indexOf('</html>') < 0) try { html = await (await fetch('legacy')).text(); } catch (e) {}
   if (!html) { document.getElementById('m').textContent = 'السيستم مش بيحمّل دلوقتي. جرّب تاني بعد شوية.'; return; }
   document.open(); document.write(html); document.close();
 })();
