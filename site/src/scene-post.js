@@ -2,7 +2,7 @@
 let cur=null,curI=-1,from=null;
 const holder=new THREE.Group();S.add(holder);
 const hotEl=document.getElementById('hots');
-function dispose(o){o.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
+function dispose(o){if(o.userData.glb)return;o.traverse(c=>{if(c.geometry)c.geometry.dispose()})}
 function make(i){hotspots.length=0;const b=M[i].b;const G=b.t==='van2'?buildVan2(b):b.t==='cab2'?buildTruck2(b):b.t==='van'?buildVan(b):buildTruck(b);
  const bb=new THREE.Box3().setFromObject(G);const c=bb.getCenter(new THREE.Vector3());G.position.set(-c.x,0,-c.z);
  hotspots.forEach(h=>{h[1].x-=c.x;h[1].z-=c.z});
@@ -11,6 +11,21 @@ function make(i){hotspots.length=0;const b=M[i].b;const G=b.t==='van2'?buildVan2
  const wrap=new THREE.Group();wrap.add(body);
  wrap.userData={len:bb.max.x-bb.min.x,h:bb.max.y,hs:hotspots.map(h=>[h[0],h[1].clone()]),wheels,lamps,body,x:0,v:0,mode:'in',t:0};
  return wrap}
+/* v9: models built in Blender (site/blender/truck.py), one GLB per model, meshopt-compressed.
+   The code-built model above stays as the fallback if a file can't load. */
+const gltf=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),glbs={},emiss=new Map();
+function loadGLB(id){return glbs[id]??=gltf.loadAsync(SD.pub+'models/'+id+'.glb?v=1').then(g=>g.scene).catch(()=>null)}
+function fromGLB(i,src){const b=M[i].b,G=src.clone(true);
+ G.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;const mt=o.material;if(mt.transparent)mt.depthWrite=false;if(mt.emissive&&mt.emissiveIntensity>0&&mt.emissive.getHex()&&!emiss.has(mt))emiss.set(mt,mt.emissiveIntensity)});
+ G.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(G,true);
+ const wheels=[],lamps=[];G.traverse(o=>{if(/^wheel_/.test(o.name)){const wb=new THREE.Box3().setFromObject(o,true);o.userData.wheel=Math.max(.2,(wb.max.y-wb.min.y)/2);wheels.push(o)}});
+ const lens=G.getObjectByName('lamp_lens');if(lens){const lb=new THREE.Box3().setFromObject(lens,true),y=(lb.min.y+lb.max.y)/2,x=lb.max.x+.04;[lb.min.z+.14,lb.max.z-.14].forEach(z=>{const g=glow(x,y,z,.42);G.add(g);lamps.push(g)})}
+ const c=bb.getCenter(new THREE.Vector3());G.position.set(-c.x,-bb.min.y,-c.z);
+ const fx=bb.max.x-c.x,z=bb.max.z-c.z,top=bb.max.y-bb.min.y,len=bb.max.x-bb.min.x,van=b.t==='van2';
+ const hs=[['الكابينة',new THREE.Vector3(fx-(van?1.3:.75),top-(van?.6:.4),z)],['الموتور',new THREE.Vector3(fx-(van?.5:1.1),van?.8:1.0,z)]];
+ hs.push([van?(b.bus?'كراسي الركاب':b.ev?'بطارية 53.58 ك.و.س':'صندوق البضاعة'):(b.bed?'الطبلية '+b.bedTxt:'شاسيه جاهز للتجهيز'),new THREE.Vector3(fx-len*.68,van?top-.5:1.2,z)]);
+ const body=new THREE.Group();body.add(G);const wrap=new THREE.Group();wrap.add(body);
+ wrap.userData={len,h:top,hs,wheels,lamps,body,x:0,v:0,mode:'in',t:0,glb:true};return wrap}
 function renderHots(){hotEl.innerHTML=(cur?cur.userData.hs:[]).map((h,k)=>`<div class="hot" data-k="${k}"><button type="button" aria-label="${h[0]}"></button><span>${h[0]}</span></div>`).join('')}
 hotEl.addEventListener('click',e=>{const d=e.target.closest('.hot');if(!d)return;const o=d.classList.contains('open');hotEl.querySelectorAll('.hot').forEach(x=>x.classList.remove('open'));if(!o)d.classList.add('open')});
 const camGoal=new THREE.Vector3(),tgtGoal=new THREE.Vector3();let camT=1,baseD=10;
@@ -22,9 +37,11 @@ function frameCam(first){if(!cur)return;const u=cur.userData;const d=fitDist(u);
  camGoal.copy(dir).multiplyScalar(d).add(tgtGoal);if(first){cam.position.copy(camGoal);ctl.target.copy(tgtGoal);camT=1}else camT=0}
 
 /* drive-in: the new truck rolls in from behind the stage and brakes on its mark; the old one drives off */
-function set(i){if(i===curI)return;curI=i;
- if(cur){from=cur;from.userData.mode='out';from.userData.t=0}
- cur=make(i);const u=cur.userData;u.x=still?0:-(u.len*1.2+9);u.mode=still?'park':'in';u.t=0;cur.position.x=u.x;applyNight(cur);
+let setTok=0;
+async function set(i){if(i===curI)return;curI=i;const tok=++setTok;
+ const src=await loadGLB(M[i].id);if(tok!==setTok)return;
+ if(cur){if(from&&from!==cur){holder.remove(from)}from=cur;from.userData.mode='out';from.userData.t=0}
+ cur=src?fromGLB(i,src):make(i);const u=cur.userData;u.x=still?0:-(u.len*1.2+9);u.mode=still?'park':'in';u.t=0;cur.position.x=u.x;applyNight(cur);
  holder.add(cur);renderHots();frameCam(!from);scanT=0;ringM.opacity=1;ring.scale.setScalar(.8)}
 function roll(m,dx){m.userData.wheels.forEach(w=>{w.rotation.z-=dx/w.userData.wheel})}
 function step(m,dt){const u=m.userData;
@@ -42,6 +59,7 @@ function applyNight(m){m.userData.lamps.forEach(s=>{s.scale.setScalar(s.userData
 function night(on){isNight=on;S.environmentIntensity=on?.28:.8;key.intensity=on?.55:1.75;fill.intensity=on?.15:.5;hemi.intensity=on?.12:.3;
  lampM.emissiveIntensity=on?7:2.2;tailM.emissiveIntensity=on?4:1.3;ambM.emissiveIntensity=on?3:1.1;
  rimA.intensity=on?70:42;rimB.intensity=on?18:12;beams.forEach(b=>b.material.opacity=on?.2:.11);
+ emiss.forEach((v,mt)=>mt.emissiveIntensity=v*(on?2.4:1));
  holder.children.forEach(applyNight)}
 function color(c){paint.color.set(c)}
 function zoom(k){const off=cam.position.clone().sub(ctl.target);const d=THREE.MathUtils.clamp(off.length()*k,ctl.minDistance,ctl.maxDistance);camGoal.copy(off.setLength(d)).add(ctl.target);tgtGoal.copy(ctl.target);camT=0;ctl.autoRotate=false;clearTimeout(idleT);idleT=setTimeout(()=>ctl.autoRotate=!still,6000)}
@@ -56,7 +74,7 @@ new ResizeObserver(resize).observe(cv);
    two frames (never shown), copied to a picture, then the real frame is drawn on top */
 const thumbQ=M.map((m,i)=>m.pics.length?-1:i).filter(i=>i>=0);
 const tcam=new THREE.PerspectiveCamera(26,4/5,.1,140);
-function shoot(i){const m=make(i);m.position.set(0,0,0);applyNight(m);const vis=holder.visible;holder.visible=false;S.add(m);
+async function shoot(i){const src=await loadGLB(M[i].id);const m=src?fromGLB(i,src):make(i);m.position.set(0,0,0);applyNight(m);const vis=holder.visible;holder.visible=false;S.add(m);
  const u=m.userData,W=R.domElement.width,H=R.domElement.height;tcam.aspect=W/H;
  const f=2*Math.tan(THREE.MathUtils.degToRad(tcam.fov/2)),d=Math.max(u.len*.98/(f*.8),u.h*2.2/f)*1.08;
  tcam.position.copy(new THREE.Vector3(1,.34,.62).normalize().multiplyScalar(d)).add(new THREE.Vector3(0,u.h*.45,0));tcam.lookAt(0,u.h*.45,0);tcam.updateProjectionMatrix();
@@ -71,10 +89,11 @@ function shoot(i){const m=make(i);m.position.set(0,0,0);applyNight(m);const vis=
 let visible=true;
 const clock=new THREE.Clock();const v3=new THREE.Vector3();
 const ease=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
-let frame=0;
+let frame=0,shooting=false;
 function loop(){requestAnimationFrame(loop);frame++;
  /* one studio render every few frames once the page is idle */
- if(thumbQ.length&&frame>40&&frame%6===0&&cv.clientWidth){shoot(thumbQ.shift())}
+ if(thumbQ.length&&frame>40&&frame%6===0&&cv.clientWidth&&!shooting){shooting=true;shoot(thumbQ.shift()).finally(()=>shooting=false)}
+ if(frame===200)M.forEach(m=>loadGLB(m.id))
  if(!visible)return;const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
  holder.children.slice().forEach(m=>step(m,dt));
  if(camT<1){camT=Math.min(1,camT+dt*.9);cam.position.lerp(camGoal,.07);ctl.target.lerp(tgtGoal,.09)}

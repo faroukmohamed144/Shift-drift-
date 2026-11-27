@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const BASE='https://ebjsezbhnkbvczkdahio.supabase.co/storage/v1/object/public/sd-pub/';
 window.SD={
  pub:BASE,
@@ -20,7 +22,7 @@ window.SD={
  ]
 };
 
-const html=await fetch(BASE+'body-v5.html').then(r=>{if(!r.ok)throw new Error('body '+r.status);return r.text()});
+const html=await fetch(BASE+'body-v6.html').then(r=>{if(!r.ok)throw new Error('body '+r.status);return r.text()});
 document.getElementById('root').innerHTML=html;
 {
 const {pub,wa,M}=SD;

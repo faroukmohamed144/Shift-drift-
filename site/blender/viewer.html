@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0;background:#0a1030"><canvas id=c width=1000 height=700></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const R=new THREE.WebGLRenderer({canvas:c,antialias:true});R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;
+const S=new THREE.Scene();S.background=new THREE.Color('#0b1236');S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const k=new THREE.DirectionalLight('#fff',2);k.position.set(5,10,6);k.castShadow=true;S.add(k);S.add(new THREE.HemisphereLight('#dfe6ff','#0a0f24',.4));
+const fl=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:'#18224d',roughness:.5}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+const cam=new THREE.PerspectiveCamera(30,10/7,.1,100);
+const g=await new GLTFLoader().loadAsync(new URLSearchParams(location.search).get('m'));const o=g.scene;o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
+const bb=new THREE.Box3().setFromObject(o),cen=bb.getCenter(new THREE.Vector3());o.position.x-=cen.x;o.position.z-=cen.z;S.add(o);
+window.shot=(dx,dy,dz,d)=>{const h=bb.max.y*.45;cam.position.set(dx*d,h+dy*d,dz*d);cam.lookAt(0,h,0);R.render(S,cam)};
+window.info={x:bb.max.x-bb.min.x,y:bb.max.y-bb.min.y,z:bb.max.z-bb.min.z,calls:0};window.ready=true;
+</script></body></html>
